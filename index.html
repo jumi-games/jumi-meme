@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>焗米梗圖產生器｜飯呢？罐頭呢？免費貓咪梗圖製作</title>
+<meta name="description" content="焗米梗圖產生器：12 種橘白貓焗米表情、上下幹話文字、字體大小顏色描邊、背景色自選，即時預覽 1080×1080，一鍵下載 PNG 或複製圖片。免費、零廣告、不用註冊。">
+<meta name="keywords" content="梗圖產生器,貓咪梗圖,焗米,meme產生器,幹話圖,免費梗圖">
+<link rel="canonical" href="https://jumi-meme.pages.dev/">
+<link rel="icon" href="assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="焗米遊戲公司">
+<meta property="og:title" content="焗米梗圖產生器｜飯呢？罐頭呢？">
+<meta property="og:description" content="選焗米表情、打幹話、下載 PNG。12 種表情、20 句隨機幹話，免費零廣告。">
+<meta property="og:url" content="https://jumi-meme.pages.dev/">
+<meta property="og:image" content="https://jumi-meme.pages.dev/assets/og.jpg">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="焗米梗圖產生器｜飯呢？罐頭呢？">
+<meta name="twitter:description" content="選焗米表情、打幹話、下載 PNG。免費零廣告。">
+<meta name="twitter:image" content="https://jumi-meme.pages.dev/assets/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"焗米梗圖產生器","url":"https://jumi-meme.pages.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Web","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"author":{"@type":"Organization","name":"焗米遊戲公司"}}</script>
+<style>
+:root{--bg:#fff6ea;--ink:#3b2314;--orange:#e87722;--orange2:#f59e0b;--card:#fff;--line:#f0ddc4;--muted:#8a6d55}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:20px 16px 6px;text-align:center}
+h1{margin:0;font-size:clamp(28px,6vw,44px);letter-spacing:.02em}
+h1 .o{color:var(--orange)}
+.sub{margin:6px 0 0;color:var(--muted);font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 8px 24px rgba(180,110,40,.12)}
+canvas{width:100%;height:auto;display:block;border-radius:14px;background:#ffe9cf}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;font-weight:900;border:0;border-radius:999px;padding:13px 18px;cursor:pointer;background:#fff3e0;color:var(--ink);border:2px solid var(--line)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--orange);color:#fff;border-color:var(--orange);flex:1;font-size:17px}
+button.random{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(180,110,40,.10)}
+.panel h2{font-size:16px;margin:16px 0 8px}
+.panel h2:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.expr{padding:6px 2px 4px;border-radius:14px;background:#fff8ef;font-size:12px;line-height:1.2}
+.expr img{width:100%;height:58px;object-fit:contain;display:block;pointer-events:none}
+.expr.sel{border-color:var(--orange);background:#ffe9cf;box-shadow:0 0 0 2px var(--orange) inset}
+label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+input[type=text]{width:100%;font:inherit;font-weight:700;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--orange)}
+.row{display:flex;gap:10px;align-items:center}
+.row>div{flex:1}
+input[type=color]{width:100%;height:40px;border:2px solid var(--line);border-radius:10px;background:#fff;padding:2px;cursor:pointer}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:38px;height:38px;border-radius:50%;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.sw.sel{box-shadow:0 0 0 3px var(--orange)}
+.val{color:var(--orange);font-weight:900}
+.check{display:flex;gap:8px;align-items:center;font-weight:800;margin-top:12px}
+.check input{width:20px;height:20px;accent-color:var(--orange)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;font-weight:900;padding:12px 20px;border-radius:999px;transition:.25s;opacity:0;z-index:9;max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%);opacity:1}
+footer{text-align:center;color:var(--muted);font-weight:700;padding:10px 16px 34px;font-size:14px}
+footer a{color:var(--orange)}
+.how{max-width:1120px;margin:0 auto;padding:0 16px 8px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>焗米<span class="o">梗圖</span>產生器</h1>
+  <p class="sub">飯呢？罐頭呢？選表情、打幹話、直接下載。喵！</p>
+</header>
+<main>
+  <section class="stage" aria-label="梗圖預覽">
+    <canvas id="cv" width="1080" height="1080"></canvas>
+    <div class="actions">
+      <button class="primary" id="dl">⬇ 下載 PNG</button>
+      <button id="copy">複製圖片</button>
+      <button class="random" id="rand">🎲 隨機幹話</button>
+    </div>
+  </section>
+  <section class="panel" aria-label="梗圖設定">
+    <h2>1. 選焗米表情（12 種）</h2>
+    <div class="grid" id="exprs"></div>
+    <h2>2. 打幹話</h2>
+    <label for="top">上面文字</label>
+    <input type="text" id="top" maxlength="40" value="飯呢？" autocomplete="off">
+    <label for="bottom">下面文字</label>
+    <input type="text" id="bottom" maxlength="40" value="罐頭呢？？？" autocomplete="off">
+    <h2>3. 字體</h2>
+    <label>字體大小 <span class="val" id="sizeVal"></span></label>
+    <input type="range" id="size" min="48" max="170" value="104">
+    <label>描邊粗細 <span class="val" id="strokeVal"></span></label>
+    <input type="range" id="stroke" min="0" max="28" value="14">
+    <div class="row">
+      <div><label for="color">文字顏色</label><input type="color" id="color" value="#ffffff"></div>
+      <div><label for="strokeColor">描邊顏色</label><input type="color" id="strokeColor" value="#3b2314"></div>
+    </div>
+    <h2>4. 背景色</h2>
+    <div class="swatches" id="bgs"></div>
+    <label for="bgCustom">自訂背景色</label>
+    <input type="color" id="bgCustom" value="#ffe9cf">
+    <h2>5. 焗米大小 / 位置</h2>
+    <label>大小 <span class="val" id="catVal"></span></label>
+    <input type="range" id="catSize" min="45" max="115" value="82">
+    <label>上下位置 <span class="val" id="catYVal"></span></label>
+    <input type="range" id="catY" min="-260" max="260" value="0">
+    <label class="check"><input type="checkbox" id="dots" checked> 背景圓點</label>
+    <label class="check"><input type="checkbox" id="mark" checked> 角落小字「焗米梗圖」</label>
+  </section>
+</main>
+<p class="how">怎麼用：選一隻焗米 → 上下各打一句幹話（想不到就按隨機幹話，有 20 句罐頭台詞）→ 調字體大小、顏色、描邊跟背景 → 下載 1080×1080 PNG，或直接複製圖片貼到聊天室。免費、零廣告、不用註冊，圖片在你的瀏覽器裡產生，不會上傳。</p>
+<footer>焗米遊戲公司出品 · <a href="https://jumi-games.pages.dev/">玩更多焗米遊戲</a> · 喵！</footer>
+<div id="toast" role="status"></div>
+<script>
+const EXPRS=[
+ ['head','蛤？臉'],['dance','舉爪跳舞'],['belly','翻肚子'],['blurry','看不清楚'],
+ ['sit','乖乖坐'],['stretch','拉長長'],['sleep','睡死'],['toy','抱玩具'],
+ ['hug','蹭蹭抱抱'],['roll','翻滾'],['mine','我的別碰'],['meow','喵翻天']
+];
+const LINES=[
+ ['飯呢？','罐頭呢？？？'],['蛤？','你說什麼我沒聽見'],['今天不想上班','只想翻肚子'],
+ ['摸我','快點。'],['好累','不想動'],['我沒做壞事','真的啦'],['不要吵我','我要睡了'],
+ ['看不清楚啦','歪頭看'],['跳舞時間！','張牙舞爪！'],['我的','別碰'],['等一下！','罐頭先給我'],
+ ['喵！！！','就是要這麼大聲'],['蹭蹭','抱抱'],['老闆是我','你去試玩'],['做完了','數字拿出來'],
+ ['免費的','最貴'],['先做','再問'],['無聊就是無聊','我直說'],['衝啊！','為了罐頭'],['肚子餓了','這是大事']
+];
+const BGS=['#ffe9cf','#fff6ea','#ffd6a5','#cdeac0','#bde0fe','#ffc8dd','#e7c6ff','#3b2314','#222222','#ffffff'];
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+let cur='head',bg='#ffe9cf',imgs={},toastT;
+EXPRS.forEach(([id,name])=>{
+  const b=document.createElement('button');b.className='expr'+(id===cur?' sel':'');b.dataset.id=id;
+  b.innerHTML=`<img src="assets/expr-${id}.webp" alt="焗米${name}"><span>${name}</span>`;
+  b.onclick=()=>{cur=id;document.querySelectorAll('.expr').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));draw();};
+  $('exprs').appendChild(b);
+  const im=new Image();im.src=`assets/expr-${id}.webp`;im.onload=draw;imgs[id]=im;
+});
+BGS.forEach(c=>{
+  const b=document.createElement('button');b.className='sw'+(c===bg?' sel':'');b.style.background=c;b.title=c;b.setAttribute('aria-label','背景色 '+c);
+  b.onclick=()=>{bg=c;$('bgCustom').value=c;document.querySelectorAll('.sw').forEach(e=>e.classList.toggle('sel',e.title===c));draw();};
+  $('bgs').appendChild(b);
+});
+function wrap(text,maxW,size){
+  ctx.font=`900 ${size}px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`;
+  const lines=[];let line='';
+  for(const ch of text){
+    if(ctx.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}else line+=ch;
+  }
+  if(line)lines.push(line);
+  return lines.slice(0,3);
+}
+function drawText(text,y,anchorBottom){
+  text=(text||'').trim();if(!text)return;
+  const size=+$('size').value,sw=+$('stroke').value;
+  const lines=wrap(text,980,size),lh=size*1.12;
+  ctx.font=`900 ${size}px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif`;
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.miterLimit=2;
+  lines.forEach((ln,i)=>{
+    const yy=anchorBottom? y-(lines.length-1-i)*lh : y+i*lh;
+    if(sw>0){ctx.strokeStyle=$('strokeColor').value;ctx.lineWidth=sw;ctx.strokeText(ln,540,yy);}
+    ctx.fillStyle=$('color').value;ctx.fillText(ln,540,yy);
+  });
+}
+function draw(){
+  $('sizeVal').textContent=$('size').value+'px';
+  $('strokeVal').textContent=$('stroke').value+'px';
+  $('catVal').textContent=$('catSize').value+'%';
+  $('catYVal').textContent=$('catY').value;
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1080);
+  if($('dots').checked){
+    ctx.fillStyle='rgba(255,255,255,.45)';
+    for(let x=45;x<1080;x+=90)for(let y=45;y<1080;y+=90){ctx.beginPath();ctx.arc(x,y,11,0,7);ctx.fill();}
+  }
+  const im=imgs[cur];
+  if(im&&im.complete&&im.naturalWidth){
+    const max=1080*($('catSize').value/100);
+    const s=Math.min(max/im.naturalWidth,max/im.naturalHeight);
+    const w=im.naturalWidth*s,h=im.naturalHeight*s;
+    ctx.save();ctx.shadowColor='rgba(90,50,10,.25)';ctx.shadowBlur=24;ctx.shadowOffsetY=12;
+    ctx.drawImage(im,(1080-w)/2,(1080-h)/2+ +$('catY').value,w,h);ctx.restore();
+  }
+  drawText($('top').value,118,false);
+  drawText($('bottom').value,962,true);
+  if($('mark').checked){
+    ctx.font='700 30px "Noto Sans TC",sans-serif';ctx.textAlign='right';ctx.textBaseline='alphabetic';
+    ctx.fillStyle='rgba(59,35,20,.55)';ctx.fillText('焗米梗圖',1046,1048);
+  }
+}
+['top','bottom','size','stroke','color','strokeColor','catSize','catY','dots','mark'].forEach(id=>{
+  $(id).addEventListener('input',draw);$(id).addEventListener('change',draw);
+});
+$('bgCustom').addEventListener('input',e=>{bg=e.target.value;document.querySelectorAll('.sw').forEach(s=>s.classList.remove('sel'));draw();});
+let lastRand=-1;
+$('rand').onclick=()=>{
+  let i;do{i=Math.floor(Math.random()*LINES.length)}while(i===lastRand);
+  lastRand=i;$('top').value=LINES[i][0];$('bottom').value=LINES[i][1];
+  const ids=EXPRS.map(e=>e[0]);const id=ids[Math.floor(Math.random()*ids.length)];
+  cur=id;document.querySelectorAll('.expr').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));
+  draw();toast('隨機幹話來了：'+LINES[i][0]);
+};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+$('dl').onclick=()=>{
+  draw();
+  cv.toBlob(blob=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download='jumi-meme.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast('下載好了！1080×1080 PNG，喵！');
+  },'image/png');
+};
+$('copy').onclick=async()=>{
+  draw();
+  try{
+    if(!navigator.clipboard||!window.ClipboardItem)throw new Error('unsupported');
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+    toast('複製好了！直接貼到聊天室');
+  }catch(e){toast('這個瀏覽器不給複製圖片，改用下載 PNG 吧');}
+};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+draw();
+</script>
+</body>
+</html>
